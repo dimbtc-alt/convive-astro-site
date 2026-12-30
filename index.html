@@ -72,7 +72,7 @@ nav button{min-width:46px;height:46px;border:1px solid var(--ink);background:var
 <div class="full"><label for="city">Город рождения</label><input id="city" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Начни вводить, например Черкассы" required><ul id="list" role="listbox" hidden></ul></div>
 <p id="err" class="full" role="alert" hidden></p>
 <button class="btn full">Показать расклад</button>
-<p class="full" style="font-size:16px;margin:0">Данные остаются в твоём браузере и никуда не отправляются.</p>
+<p class="full" style="font-size:16px;margin:0">Данные остаются в твоём браузере. Бот в Telegram получит их, только если нажать «Открыть бота».</p>
 </form>
 </section>
 <section id="day" hidden aria-live="polite">
@@ -122,7 +122,7 @@ nav button{min-width:46px;height:46px;border:1px solid var(--ink);background:var
 <footer class="band"><div class="in" style="font-size:16px"><p>Положения планет и дома рассчитаны астрономически: тропический зодиак, дома Плацидуса. Тексты следуют астрологической традиции. Исследования не подтверждают, что астрология предсказывает события, поэтому решения о здоровье, деньгах и праве принимай с опорой на факты и специалистов.</p><p style="margin:0">Города: GeoNames, CC BY 4.0. Расчёты: Astronomy Engine.</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
-<script src="astro.js"></script><script src="cities.js"></script><script src="config.js"></script>
+<script src="astro.js"></script><script src="cities.js"></script><script src="link.js"></script><script src="config.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), KEY = 'convive-astro', tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Kyiv';
@@ -154,7 +154,7 @@ function moonPic(el) { // освещённая часть, вид из севе�
   $('moon').innerHTML = `<circle r="50" fill="none" stroke="var(--ink)"/><circle r="${r}" fill="var(--ink)"/><path d="M0 ${-r}A${r} ${r} 0 0 ${wax ? 1 : 0} 0 ${r}A${Math.abs(k) * r} ${r} 0 0 ${sw} 0 ${-r}" fill="var(--pale)"/>`;
 }
 function show() {
-  cur = null; const on = !!who; $('ask').hidden = on; $('day').hidden = $('res').hidden = !on;
+  tgLink(); cur = null; const on = !!who; $('ask').hidden = on; $('day').hidden = $('res').hidden = !on;
   if (!on) { wheel(Astro.sky(today(), tz)); $('cap').textContent = `Небо сегодня, ${Astro.dateRu(today())}`; return; }
   const f = cur = Astro.forecast(who, date, tz), n = f.natal, s = f.sky;
   $('when').textContent = (who.name ? who.name + ', ' : '') + Astro.dateRu(date); $('title').textContent = f.title.replace('В центре', 'В\u00a0центре');
@@ -198,8 +198,11 @@ $('prev').onclick = () => { date = Astro.addDays(date, -1); show(); }; $('next')
 $('edit').onclick = () => { who = null; place = null; save(); $('f').reset(); $('btime').disabled = false; show(); };
 $('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(Astro.text(cur, who.name)); } catch (e) { ok = false; } $('copy').textContent = ok ? 'Скопировано' : 'Не получилось скопировать'; setTimeout(() => $('copy').textContent = 'Скопировать расклад', 2000); };
 const bot = /^\w{5,32}$/.test((window.CONFIG || {}).bot || '') ? CONFIG.bot : '';
-$('tgt').textContent = bot ? 'Бот один раз спросит дату, время и город рождения, а потом будет присылать личный расклад каждое утро в 9:00.' : 'Бот @ConviveAstroBot скоро запустится: каждое утро в 9:00 он будет присылать личный расклад по дате рождения.';
-if (bot) { $('tg').href = 'https://t.me/' + bot; $('tg').hidden = false; }
+function tgLink() { // данные из формы едут в бота внутри ссылки
+  const code = bot && who ? Link.pack(who, tz) : '';
+  $('tgt').textContent = !bot ? 'Бот @ConviveAstroBot скоро запустится: каждое утро в 9:00 он будет присылать личный расклад по дате рождения.' : code ? 'Твои данные перейдут в бота вместе с тобой. Останется подтвердить их одной кнопкой, и личный расклад будет приходить каждое утро в 9:00.' : 'Бот один раз спросит дату, время и город рождения, а потом будет присылать личный расклад каждое утро в 9:00.';
+  if (bot) { $('tg').href = 'https://t.me/' + bot + (code ? '?start=' + code : ''); $('tg').hidden = false; }
+}
 
 const IDS = ['name', 'bdate', 'btime', 'city'], hot = window.claude && window.claude.hot;
 function boot(d) {
