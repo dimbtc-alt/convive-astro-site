@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="uk">
 <head>
 <meta charset="utf-8">
 <title>Convive Astro</title>
-<meta name="claude:search" content="Персональный астрологический расклад на день на русском. Человек вводит дату, время и город рождения, страница строит натальную карту и показывает транзиты, Луну в знаке, Луну без курса, что делать и чего не делать, удачные часы и планеты по домам. Голубой, бежевый и бордо, колесо зодиака в духе старинной гравюры. Гороскоп на день, натальная карта, daily horoscope.">
+<meta name="claude:search" content="Персональний астрологічний прогноз на день українською. Людина вводить дату, час і місто народження, сторінка будує натальну карту й показує загальний гороскоп дня, особистий прогноз, Місяць без курсу з особистими застереженнями, що робити й чого не робити, вдалі години та планети за домами. Блакитний, бежевий і бордо, колесо зодіаку в дусі старовинної гравюри. Гороскоп на день, натальна карта, daily horoscope in Ukrainian.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600&family=EB+Garamond:wght@400;500;600&family=Monsieur+La+Doulaise&display=swap">
 <style>
@@ -46,7 +46,7 @@ input:disabled{opacity:.45}
 .cap{font-size:16px;text-align:center;margin:8px auto 0}
 nav{display:flex;gap:8px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
 nav button{min-width:46px;height:46px;border:1px solid var(--ink);background:var(--beige);border-radius:2px;cursor:pointer;padding:0 14px}
-#lead{font-size:20px;margin-top:16px}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+#lead,#mine{font-size:20px}.sub{font-size:27px;margin:22px 0 8px}#vbox ul{margin:0 0 16px;padding:0;list-style:none;max-width:62ch}#vbox li{padding:10px 0;border-bottom:1px solid var(--beige);font-size:20px;line-height:1.35}#vbox li small{display:block;font-size:16px;opacity:.85}#vbox h3{font:600 26px/1.2 Cormorant,Georgia,serif;margin:22px 0 4px}#vbox .big{font:600 clamp(26px,4vw,34px)/1.2 Cormorant,Georgia,serif}.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 #top .acts .line{background:var(--beige)}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}form{padding:24px 18px}}
 @media(max-width:380px){form{grid-template-columns:minmax(0,1fr)}}
@@ -63,23 +63,24 @@ nav button{min-width:46px;height:46px;border:1px solid var(--ink);background:var
 <div class="hero">
 <div>
 <section id="ask">
-<h1>Расклад на день по твоей карте рождения</h1>
+<h1>Прогноз на день за твоєю картою народження</h1>
 <form id="f" autocomplete="off">
-<label class="full">Имя<input id="name" maxlength="40" placeholder="Можно не указывать"></label>
-<label>Дата рождения<input id="bdate" type="date" min="1900-01-01" required></label>
-<label>Время рождения<input id="btime" type="time"></label>
-<label class="chk full"><input id="notime" type="checkbox"> Не знаю время</label>
-<div class="full"><label for="city">Город рождения</label><input id="city" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Начни вводить, например Черкассы" required><ul id="list" role="listbox" hidden></ul></div>
+<label class="full">Ім’я<input id="name" maxlength="40" placeholder="Можна не вказувати"></label>
+<label>Дата народження<input id="bdate" type="date" min="1900-01-01" required></label>
+<label>Час народження<input id="btime" type="time"></label>
+<label class="chk full"><input id="notime" type="checkbox"> Не знаю часу</label>
+<div class="full"><label for="city">Місто народження</label><input id="city" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Почни вводити, наприклад Черкаси" required><ul id="list" role="listbox" hidden></ul></div>
 <p id="err" class="full" role="alert" hidden></p>
-<button class="btn full">Показать расклад</button>
-<p class="full" style="font-size:16px;margin:0">Данные остаются в твоём браузере. Бот в Telegram получит их, только если нажать «Открыть бота».</p>
+<button class="btn full">Показати прогноз</button>
+<p class="full" style="font-size:16px;margin:0">Дані залишаються у твоєму браузері. Бот у Telegram отримає їх, лише якщо натиснути «Відкрити бота».</p>
 </form>
 </section>
 <section id="day" hidden aria-live="polite">
-<nav aria-label="День"><button id="prev" aria-label="Предыдущий день">←</button><button id="now">Сегодня</button><button id="next" aria-label="Следующий день">→</button></nav>
-<p id="when" style="font-size:20px;margin-bottom:6px"></p>
-<h1 id="title"></h1><p id="lead"></p>
-<div class="acts"><button id="copy" class="btn">Скопировать расклад</button><button id="edit" class="btn line">Другой человек</button></div>
+<nav aria-label="День"><button id="prev" aria-label="Попередній день">←</button><button id="now">Сьогодні</button><button id="next" aria-label="Наступний день">→</button></nav>
+<h1 id="title"></h1>
+<h2 class="sub">Загальний гороскоп дня</h2><p id="lead"></p>
+<h2 class="sub">Особисто для тебе</h2><p id="mine"></p>
+<div class="acts"><button id="copy" class="btn">Скопіювати прогноз</button><button id="edit" class="btn line">Інша людина</button></div>
 </section>
 </div>
 <figure style="margin:0"><svg id="wheel" viewBox="0 0 600 600" role="img"></svg><figcaption class="cap" id="cap"></figcaption></figure>
@@ -98,28 +99,28 @@ nav button{min-width:46px;height:46px;border:1px solid var(--ink);background:var
 @media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}#moonbox{grid-template-columns:84px minmax(0,1fr);align-items:start}}
 @media(max-width:420px){.area{grid-template-columns:5.2em 1fr 5.6em;gap:10px}}
 </style>
-<section class="band beige"><div class="in"><div id="moonbox"><svg id="moon" viewBox="-52 -52 104 104" role="img" aria-label="Фаза Луны"></svg><div><h2 id="mphase"></h2><div id="mtext"></div></div></div></div></section>
-<section class="band wine"><div class="in"><h2>Луна без курса</h2><div id="vbox"></div></div></section>
+<section class="band beige"><div class="in"><div id="moonbox"><svg id="moon" viewBox="-52 -52 104 104" role="img" aria-label="Фаза Місяця"></svg><div><h2 id="mphase"></h2><div id="mtext"></div></div></div></div></section>
+<section class="band wine"><div class="in"><h2>Місяць без курсу</h2><div id="vbox"></div></div></section>
 <section class="band"><style>
 .dd ul{list-style:none;margin:0;padding:0}.dd li{padding:10px 0 10px 28px;border-bottom:1px solid var(--ink);position:relative;font-size:19px;line-height:1.35}.dd li::before{content:"";position:absolute;left:2px;top:19px;width:14px;height:2px;background:var(--ink)}.dd .yes li::after{content:"";position:absolute;left:8px;top:13px;width:2px;height:14px;background:var(--ink)}.dd .no li::before{background:var(--wine)}
 .obs{columns:2 320px;column-gap:clamp(32px,5vw,72px);margin:0;padding:0;list-style:none}.obs li{break-inside:avoid;padding:0 0 18px;font-size:19px}
-</style><div class="in two dd" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div class="yes"><h2>Лучше делать</h2><ul id="yes"></ul></div><div class="no"><h2>Лучше не делать</h2><ul id="no"></ul></div></div></section>
+</style><div class="in two dd" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))"><div class="yes"><h2>Краще робити</h2><ul id="yes"></ul></div><div class="no"><h2>Краще не робити</h2><ul id="no"></ul></div></div></section>
 <section class="band beige"><div class="in two">
-<div><h2>Сферы дня</h2><div id="areas"></div></div>
-<div><h2>Часы дня</h2><div class="hrs" id="hrs" aria-hidden="true"></div><div class="tick" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div id="hits"></div></div>
+<div><h2>Сфери дня</h2><div id="areas"></div></div>
+<div><h2>Години дня</h2><div class="hrs" id="hrs" aria-hidden="true"></div><div class="tick" aria-hidden="true"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div><div id="hits"></div></div>
 </div></section>
-<section class="band"><div class="in"><h2>Что влияет на тебя сегодня</h2><div class="tr" id="trs"></div></div></section>
+<section class="band"><div class="in"><h2>Що впливає на тебе цього дня</h2><div class="tr" id="trs"></div></div></section>
 
-<section class="band beige"><div class="in"><h2>Планеты дня в твоей карте</h2><ul class="obs" id="pls"></ul></div></section>
-<section class="band"><div class="in"><h2>Наблюдения дня</h2><ul class="obs" id="obs"></ul></div></section>
-<section class="band beige" style="text-align:center"><div class="in"><h2>Совет дня</h2><p id="adv" style="font:600 clamp(26px,4vw,36px)/1.2 Cormorant,Georgia,serif;margin:auto;max-width:24em"></p></div></section>
+<section class="band beige"><div class="in"><h2>Планети дня у твоїй карті</h2><ul class="obs" id="pls"></ul></div></section>
+<section class="band"><div class="in"><h2>Спостереження дня</h2><ul class="obs" id="obs"></ul></div></section>
+<section class="band beige" style="text-align:center"><div class="in"><h2>Порада дня</h2><p id="adv" style="font:600 clamp(26px,4vw,36px)/1.2 Cormorant,Georgia,serif;margin:auto;max-width:24em"></p></div></section>
 <section class="band"><style>
 .ntl{columns:3 250px;column-gap:40px;margin:0;padding:0;list-style:none}.ntl li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--sand);break-inside:avoid}
-</style><div class="in"><h2>Карта рождения</h2><ul class="ntl" id="ntl"></ul><p id="ninfo" style="margin-top:18px"></p></div></section>
+</style><div class="in"><h2>Карта народження</h2><ul class="ntl" id="ntl"></ul><p id="ninfo" style="margin-top:18px"></p></div></section>
 </main>
 
-<section class="band wine"><div class="in"><h2>Расклад каждое утро в Telegram</h2><p id="tgt"></p><a id="tg" class="btn" hidden>Открыть бота</a></div></section>
-<footer class="band"><div class="in" style="font-size:16px"><p>Положения планет и дома рассчитаны астрономически: тропический зодиак, дома Плацидуса. Тексты следуют астрологической традиции. Исследования не подтверждают, что астрология предсказывает события, поэтому решения о здоровье, деньгах и праве принимай с опорой на факты и специалистов.</p><p style="margin:0">Города: GeoNames, CC BY 4.0. Расчёты: Astronomy Engine.</p></div></footer>
+<section class="band wine"><div class="in"><h2>Прогноз щоранку в Telegram</h2><p id="tgt"></p><a id="tg" class="btn" hidden>Відкрити бота</a></div></section>
+<footer class="band"><div class="in" style="font-size:16px"><p>Положення планет і доми розраховано астрономічно: тропічний зодіак, доми Плацидуса. Тексти спираються на астрологічну традицію. Дослідження не підтверджують, що астрологія передбачає події, тому рішення про здоров’я, гроші та право ухвалюй з опорою на факти й фахівців.</p><p style="margin:0">Міста: GeoNames, CC BY 4.0. Розрахунки: Astronomy Engine.</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/astronomy.browser.min.js"></script>
 <script src="astro.js"></script><script src="cities.js"></script><script src="link.js"></script><script src="config.js"></script>
@@ -147,7 +148,7 @@ function wheel(sky, n) {
   for (const p of spread(sky.pts, 11)) s += ln(p.l, 230, 238, 'var(--wine)', 2) + tx(p.s, 212, Astro.P[p.k][2] + V, 27, 'var(--wine)');
   if (n) { const o = { ...n.pts }; delete o.Asc; delete o.Mc; for (const p of spread(o, 14)) s += ln(p.l, 178, 186, 'var(--ink)', 2) + tx(p.s, 160, Astro.P[p.k][2] + V, 25, 'var(--ink)'); if (n.known) s += tx(n.pts.Asc + 6, 128, 'AC', 15, 'var(--wine)') + tx(n.pts.Mc + 7, 128, 'MC', 15, 'var(--wine)'); }
   s += `<g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"><circle cx="300" cy="300" r="27" fill="var(--beige)"/>${Array.from({ length: 16 }, (_, i) => { const a = i * Math.PI / 8, r = i % 2 ? 48 : 62, b = .13; return `<path d="M${300 + 31 * Math.cos(a - b)} ${300 + 31 * Math.sin(a - b)}L${300 + r * Math.cos(a)} ${300 + r * Math.sin(a)}L${300 + 31 * Math.cos(a + b)} ${300 + 31 * Math.sin(a + b)}"/>`; }).join('')}<path d="M290 295q3-3 6 0M304 295q3-3 6 0M300 297l-2 8h4M292 311q8 6 16 0"/></g>`;
-  $('wheel').innerHTML = s; $('wheel').setAttribute('aria-label', n ? 'Карта рождения и планеты дня' : 'Положение планет сегодня');
+  $('wheel').innerHTML = s; $('wheel').setAttribute('aria-label', n ? 'Карта народження і планети дня' : 'Положення планет сьогодні');
 }
 function moonPic(el) { // освещённая часть, вид из северного полушария
   const r = 46, k = Math.cos(el * Math.PI / 180), wax = el < 180, sw = wax ? (k > 0 ? 0 : 1) : (k > 0 ? 1 : 0);
@@ -155,27 +156,27 @@ function moonPic(el) { // освещённая часть, вид из севе�
 }
 function show() {
   tgLink(); cur = null; const on = !!who; $('ask').hidden = on; $('day').hidden = $('res').hidden = !on;
-  if (!on) { wheel(Astro.sky(today(), tz)); $('cap').textContent = `Небо сегодня, ${Astro.dateRu(today())}`; return; }
+  if (!on) { wheel(Astro.sky(today(), tz)); $('cap').textContent = `Небо сьогодні, ${Astro.dateUk(today())}`; return; }
   const f = cur = Astro.forecast(who, date, tz), n = f.natal, s = f.sky;
-  $('when').textContent = (who.name ? who.name + ', ' : '') + Astro.dateRu(date); $('title').textContent = f.title.replace('В центре', 'В\u00a0центре');
-  $('lead').textContent = (f.main ? f.main.text : 'Без времени рождения дома не считаются, поэтому расклад опирается на планеты и Луну дня.') + (f.second ? ` К вечеру фокус смещается: ${f.second.theme}.` : '');
-  $('cap').textContent = 'Внутри планеты твоего рождения, снаружи бордовым планеты этого дня';
+  $('title').textContent = Astro.hello(f, who.name); $('lead').textContent = f.story.general; $('mine').textContent = f.story.personal;
+  $('cap').textContent = 'Усередині планети твого народження, ззовні бордовим планети цього дня';
   wheel(s, n);
   $('areas').innerHTML = f.areas.map(a => `<div class="area${a.lvl < 3 ? ' low' : ''}"><span>${a.name}</span><span class="bar"><i style="width:${a.lvl * 20}%"></i></span><span>${a.word}</span></div>`).join('');
   const L = s.to - s.from, pc = t => Math.max(0, Math.min(100, (t - s.from) / L * 100));
   $('hrs').innerHTML = s.voids.map(v => `<b style="left:${pc(v.from)}%;width:${pc(v.to) - pc(v.from)}%"></b>`).join('') + f.moon.map(m => `<i class="${m.v}" style="left:${pc(m.t)}%"></i>`).join('');
   const hits = [...f.best, ...f.care].sort((a, b) => a.t - b.t);
-  $('hits').innerHTML = hits.length ? hits.map(m => `<div class="hit ${m.v}"><b>${m.time}</b><span><b>${m.v === 'g' ? 'Удачно' : 'Осторожнее'}:</b> ${m.text}.</span></div>`).join('') : `<p>${Astro.QUIET}</p>`;
-  $('trs').innerHTML = f.transits.slice(0, 6).map(t => `<div><h3>${t.title}</h3><p>${t.text}</p><small>Тема: ${t.sphere}. ${t.slow ? 'Длится недели, ' : ''}${(x => t.slow ? x : cap(x))(t.growing ? 'набирает силу' : t.slow ? 'постепенно отпускает' : 'уже отпускает')}.</small></div>`).join('') || '<div><h3>Спокойное небо</h3><p>Точных аспектов к твоей карте нет. День зависит от твоих планов больше, чем обычно.</p></div>';
+  $('hits').innerHTML = hits.length ? hits.map(m => `<div class="hit ${m.v}"><b>${m.time}</b><span><b>${m.v === 'g' ? 'Вдало' : 'Обережніше'}:</b> ${m.text}.</span></div>`).join('') : `<p>${Astro.QUIET}</p>`;
+  $('trs').innerHTML = f.transits.slice(0, 6).map(t => `<div><h3>${t.title}</h3><p>${t.text}</p><small>Тема: ${t.sphere}. ${t.slow ? 'Триває тижні, ' : ''}${(x => t.slow ? x : cap(x))(t.growing ? 'набирає сили' : t.slow ? 'поступово відпускає' : 'уже відпускає')}.</small></div>`).join('') || '<div><h3>Спокійне небо</h3><p>Точних аспектів до твоєї карти немає. День залежить від твоїх планів більше, ніж зазвичай.</p></div>';
   moonPic(s.elong); const g = f.general, ps = a => a.filter(Boolean).map(x => `<p>${x}</p>`).join(''), li = a => a.map(x => `<li>${x}</li>`).join('');
-  $('mphase').textContent = `Луна ${Astro.inS(g.sign)}`;
-  $('mtext').innerHTML = ps([g.moon, g.shift, `${Astro.moonLine(f)}, освещена на ${s.light}%. ${s.phaseTip}`]);
-  $('vbox').innerHTML = ps([...(g.voids.length ? g.voids.flatMap(v => [`<span style="font:600 clamp(26px,4vw,34px)/1.2 Cormorant,Georgia,serif">Сегодня ${v.when}</span>`, v.wake ? `${v.why} ${v.soft}` : 'Днём она уже не мешает.', v.wake && `Хорошо: ${Astro.VDO.join('; ')}.`, v.wake && `Лучше отложить: ${Astro.VDONT.join('; ')}.`]) : ['Сегодня её нет, начинать новое можно.']), `Следующая: ${g.nextVoid}.`]);
+  $('mphase').textContent = `Місяць ${Astro.inS(g.sign)}`;
+  $('mtext').innerHTML = ps([g.moon, g.shift, `${Astro.moonLine(f)}, освітлений на ${s.light}%. ${s.phaseTip}`]);
+  const v = Astro.voidBlock(f);
+  $('vbox').innerHTML = `<p class="big">${v.now}</p>` + ps([v.live && v.why, `Для всіх правило просте: ${Astro.ordinary}.`]) + `<h3>${v.title}</h3><ul>${v.me.dont.map(x => `<li>${cap(x.what)}<small>${cap(x.why)}</small></li>`).join('')}</ul>` + ps([v.me.sun, `<b>Натомість добре:</b> ${v.me.instead}.`, v.after]);
   $('yes').innerHTML = li(g.do); $('no').innerHTML = li(g.dont); $('pls').innerHTML = li(g.planets.map(x => x.text)); $('obs').innerHTML = li([...g.notes, ...Astro.retroLines(f)]);
   $('adv').textContent = f.advice;
-  $('ntl').innerHTML = Object.entries(n.pts).map(([k, l]) => `<li><span>${Astro.P[k][0]}</span><span>${Astro.SIGNS[Astro.sign(l)]} ${Astro.pos(l)}${n.known && k !== 'Asc' && k !== 'Mc' ? `, ${Astro.houseOf(l, n.houses.cusps)} дом` : ''}</span></li>`).join('') + (n.known ? '' : `<li><span>Луна</span><span>${n.moonSigns.map(i => Astro.SIGNS[i]).join(' или ')}</span></li>`);
+  $('ntl').innerHTML = Object.entries(n.pts).map(([k, l]) => `<li><span>${Astro.P[k][0]}</span><span>${Astro.SIGNS[Astro.sign(l)]} ${Astro.pos(l)}${n.known && k !== 'Asc' && k !== 'Mc' ? `, ${Astro.houseOf(l, n.houses.cusps)}-й дім` : ''}</span></li>`).join('') + (n.known ? '' : `<li><span>Місяць</span><span>${n.moonSigns.map(i => Astro.SIGNS[i]).join(' або ')}</span></li>`);
   const edge = n.known ? n.pts.Asc % 30 : 15;
-  $('ninfo').textContent = `${who.date.split('-').reverse().join('.')}${who.time ? ', ' + who.time : ''}, ${who.city}. ` + (!n.known ? 'Дома и асцендент появятся, если добавить время рождения.' : edge < 1.5 || edge > 28.5 ? 'Асцендент стоит на границе знаков: разница в несколько минут может его поменять, поэтому время стоит уточнить.' : '');
+  $('ninfo').textContent = `${who.date.split('-').reverse().join('.')}${who.time ? ', ' + who.time : ''}, ${who.city}. ` + (!n.known ? 'Доми й асцендент з’являться, якщо додати час народження.' : edge < 1.5 || edge > 28.5 ? 'Асцендент стоїть на межі знаків: різниця в кілька хвилин може його змінити, тому час варто уточнити.' : '');
 }
 const save = () => { try { who ? localStorage.setItem(KEY, JSON.stringify(who)) : localStorage.removeItem(KEY); } catch (e) {} };
 
@@ -189,24 +190,25 @@ $('list').addEventListener('pointerdown', e => { const li = e.target.closest('li
 $('notime').addEventListener('change', () => { $('btime').disabled = $('notime').checked; });
 $('f').addEventListener('submit', e => {
   e.preventDefault(); const say = t => { $('err').textContent = t; $('err').hidden = !t; }; say('');
-  if (!$('btime').value && !$('notime').checked) return say('Укажи время или отметь «Не знаю время».');
-  if (!place) return say('Выбери город из списка. Если твоего нет, подойдёт ближайший крупный.');
+  if (!$('btime').value && !$('notime').checked) return say('Вкажи час або познач «Не знаю часу».');
+  if (!place) return say('Обери місто зі списку. Якщо твого немає, підійде найближче велике.');
   who = { name: $('name').value.trim(), date: $('bdate').value, time: $('notime').checked ? null : $('btime').value, city: place.name, lat: place.lat, lng: place.lng, tz: place.tz };
   date = today(); save(); show(); $('top').scrollIntoView();
 });
 $('prev').onclick = () => { date = Astro.addDays(date, -1); show(); }; $('next').onclick = () => { date = Astro.addDays(date, 1); show(); }; $('now').onclick = () => { date = today(); show(); };
 $('edit').onclick = () => { who = null; place = null; save(); $('f').reset(); $('btime').disabled = false; show(); };
-$('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(Astro.text(cur, who.name)); } catch (e) { ok = false; } $('copy').textContent = ok ? 'Скопировано' : 'Не получилось скопировать'; setTimeout(() => $('copy').textContent = 'Скопировать расклад', 2000); };
+$('copy').onclick = async () => { let ok = true; try { await navigator.clipboard.writeText(Astro.text(cur, who.name)); } catch (e) { ok = false; } $('copy').textContent = ok ? 'Скопійовано' : 'Не вдалося скопіювати'; setTimeout(() => $('copy').textContent = 'Скопіювати прогноз', 2000); };
 const bot = /^\w{5,32}$/.test((window.CONFIG || {}).bot || '') ? CONFIG.bot : '';
 function tgLink() { // данные из формы едут в бота внутри ссылки
   const code = bot && who ? Link.pack(who, tz) : '';
-  $('tgt').textContent = !bot ? 'Бот @ConviveAstroBot скоро запустится: каждое утро в 9:00 он будет присылать личный расклад по дате рождения.' : code ? 'Твои данные перейдут в бота вместе с тобой. Останется подтвердить их одной кнопкой, и личный расклад будет приходить каждое утро в 9:00.' : 'Бот один раз спросит дату, время и город рождения, а потом будет присылать личный расклад каждое утро в 9:00.';
+  $('tgt').textContent = !bot ? 'Бот @ConviveAstroBot скоро запрацює: щоранку о 9:00 він надсилатиме особистий прогноз за датою народження.' : code ? 'Твої дані перейдуть у бота разом із тобою. Залишиться підтвердити їх однією кнопкою, і особистий прогноз приходитиме щоранку о 9:00.' : 'Бот один раз запитає дату, час і місто народження, а потім надсилатиме особистий прогноз щоранку о 9:00.';
   if (bot) { $('tg').href = 'https://t.me/' + bot + (code ? '?start=' + code : ''); $('tg').hidden = false; }
 }
 
 const IDS = ['name', 'bdate', 'btime', 'city'], hot = window.claude && window.claude.hot;
 function boot(d) {
   try { who = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+  const c = who && CITIES.at(who.lat, who.lng); if (c) who.city = c.name; // дані, збережені до переходу на українську
   if (d && d.v) { IDS.forEach((k, i) => $(k).value = d.v[i]); $('notime').checked = d.n; $('btime').disabled = d.n; place = d.place; who = d.who; date = d.date; }
   show();
 }
